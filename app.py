@@ -450,31 +450,140 @@ elif option == "AI Doubt Solver":
     st.header("🤖 AI Doubt Solver")
 
     st.write(
-        "Ask any academic question and Gemini will help you."
+        "Ask any academic question and get a clear, personalized explanation from Gemini."
+    )
+
+    st.markdown(
+        '<div class="section-label">YOUR QUESTION</div>',
+        unsafe_allow_html=True
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        subject = st.selectbox(
+            "📚 Subject",
+            [
+                "General",
+                "Mathematics",
+                "Physics",
+                "Chemistry",
+                "Computer Science",
+                "Python",
+                "Java",
+                "Data Structures",
+                "AI / ML"
+            ]
+        )
+
+    with col2:
+        level = st.selectbox(
+            "🎯 Explanation level",
+            [
+                "Beginner",
+                "Intermediate",
+                "Advanced"
+            ]
+        )
+
+    answer_style = st.selectbox(
+        "📝 How should I explain it?",
+        [
+            "Simple explanation",
+            "Exam-ready answer",
+            "Step-by-step solution",
+            "Detailed explanation",
+            "Real-world example"
+        ]
     )
 
     question = st.text_area(
-        "Enter your question:",
-        placeholder="Example: Explain inheritance in Java simply."
+        "💬 Enter your question:",
+        height=160,
+        placeholder=(
+            "Example: Explain inheritance in Java with a simple example."
+        )
     )
 
-    if st.button("Ask Gemini 🚀"):
+    col1, col2 = st.columns(2)
+
+    with col1:
+        solve = st.button(
+            "🚀 Solve My Doubt",
+            use_container_width=True
+        )
+
+    with col2:
+        clear = st.button(
+            "🧹 Clear",
+            use_container_width=True
+        )
+
+    if clear:
+        st.rerun()
+
+    if solve:
 
         if question.strip():
 
-            with st.spinner("Gemini is thinking..."):
+            prompt = f"""
+You are Smart Student Buddy, an AI academic assistant.
 
-                answer = ask_gemini(question)
+Student's subject: {subject}
+Student's level: {level}
+Requested explanation style: {answer_style}
 
-            st.subheader("📖 Answer")
+Student's question:
+{question}
 
-            st.markdown(answer)
+Instructions:
+
+1. Understand the student's question carefully.
+2. Give the correct answer.
+3. Use simple language appropriate for the selected level.
+4. If this is a numerical problem, solve it step by step.
+5. Show formulas clearly when required.
+6. Give a small example when useful.
+7. If the question is related to programming, include a simple code example when useful.
+8. If the student asks for an exam answer, structure it neatly with headings and important points.
+9. Do not make the explanation unnecessarily complicated.
+10. Highlight important points using clear formatting.
+
+Answer in a friendly, student-friendly way.
+"""
+
+            with st.spinner("🧠 Gemini is solving your doubt..."):
+
+                try:
+
+                    answer = ask_gemini(prompt)
+
+                    st.markdown(
+                        '<div class="section-label">📖 EXPLANATION</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    st.markdown(answer)
+
+                    st.success(
+                        "✅ Doubt solved! You can ask another question anytime."
+                    )
+
+                except Exception as e:
+
+                    st.error(
+                        "❌ Something went wrong while contacting Gemini."
+                    )
+
+                    st.caption(
+                        f"Error details: {e}"
+                    )
 
         else:
 
-            st.warning("Please enter a question first.")
-
-
+            st.warning(
+                "⚠️ Please enter a question first."
+            )
 # ==========================================
 # STUDY PLANNER
 # ==========================================
@@ -484,74 +593,139 @@ elif option == "Study Planner":
     st.header("📅 Study Planner")
 
     st.write(
-        "Create a study plan based on your subject and available time."
+        "Create a personalized study plan based on your subject, exam date, "
+        "available time and learning level."
     )
 
-    subject = st.text_input(
-        "Enter subject:"
+    st.markdown(
+        '<div class="section-label">📚 PLAN YOUR STUDY</div>',
+        unsafe_allow_html=True
     )
 
-    hours = st.number_input(
-        "How many hours can you study per day?",
-        min_value=1,
-        max_value=12,
-        value=2
-    )
+    col1, col2 = st.columns(2)
 
-    exam_date = st.date_input(
-        "Select your exam date:"
-    )
+    with col1:
+        subject = st.text_input(
+            "📖 Subject",
+            placeholder="Example: Physics"
+        )
 
-    learning_level = st.selectbox(
-        "Select your learning level:",
-        [
-            "Beginner",
-            "Intermediate",
-            "Advanced"
-        ]
-    )
+        hours = st.number_input(
+            "⏰ Study hours per day",
+            min_value=1,
+            max_value=12,
+            value=2
+        )
+
+        learning_level = st.selectbox(
+            "🎯 Learning level",
+            [
+                "Beginner",
+                "Intermediate",
+                "Advanced"
+            ]
+        )
+
+    with col2:
+        exam_date = st.date_input(
+            "📅 Exam date"
+        )
+
+        study_days = st.number_input(
+            "📆 Days you want to study per week",
+            min_value=1,
+            max_value=7,
+            value=5
+        )
+
+        priority = st.selectbox(
+            "🔥 Priority",
+            [
+                "Normal",
+                "High",
+                "Very High"
+            ]
+        )
 
     additional_requirements = st.text_area(
-        "Additional requirements:",
-        placeholder="Example: Include revision and practice questions."
+        "📝 Additional requirements",
+        placeholder=(
+            "Example: Include revision, previous questions and mock tests."
+        )
     )
 
-    if st.button("Create Study Plan"):
+    if st.button(
+        "🚀 Generate My Study Plan",
+        use_container_width=True
+    ):
 
         if subject.strip():
 
             prompt = f"""
-Create a simple and realistic study plan for a college student.
+You are Smart Student Buddy, an AI study planner.
+
+Create a realistic and practical study plan for a college student.
 
 Subject: {subject}
-Available study hours per day: {hours}
+Study hours per day: {hours}
+Days available per week: {study_days}
 Exam date: {exam_date}
 Learning level: {learning_level}
+Priority: {priority}
 Additional requirements: {additional_requirements}
 
-Include:
-1. Topics to study
-2. Time distribution
-3. Short breaks
-4. Practice questions
-5. Revision time
-6. A simple daily schedule
+Create the plan with:
 
-Use clear headings and easy language.
+1. Topics to study
+2. Daily study schedule
+3. Time allocation for each topic
+4. Short breaks
+5. Practice questions
+6. Revision sessions
+7. Mock-test or self-test time
+8. Final revision before the exam
+
+Make the plan realistic.
+
+Use simple language.
+Use clear headings.
+Use tables or bullet points where useful.
+Do not overload the student.
+Focus on important topics first.
 """
 
-            with st.spinner("Creating your study plan..."):
+            with st.spinner("🧠 Creating your personalized study plan..."):
 
-                answer = ask_gemini(prompt)
+                try:
 
-            st.subheader("📚 Your Study Plan")
+                    answer = ask_gemini(prompt)
 
-            st.markdown(answer)
+                    st.markdown(
+                        '<div class="section-label">📚 YOUR STUDY PLAN</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    st.markdown(answer)
+
+                    st.success(
+                        "✅ Your personalized study plan is ready!"
+                    )
+
+                except Exception as e:
+
+                    st.error(
+                        "❌ Could not generate the study plan."
+                    )
+
+                    st.caption(
+                        f"Error details: {e}"
+                    )
 
         else:
 
-            st.warning("Please enter a subject.")
-
+            st.warning(
+                "⚠️ Please enter a subject first."
+            )
 
 # ==========================================
 # NOTES ASSISTANT
@@ -562,54 +736,130 @@ elif option == "Notes Assistant":
     st.header("📝 Notes Assistant")
 
     st.write(
-        "Convert your topics or notes into simple explanations."
+        "Turn your notes into simple explanations, summaries and exam-ready material."
+    )
+
+    st.markdown(
+        '<div class="section-label">📚 YOUR NOTES</div>',
+        unsafe_allow_html=True
     )
 
     notes = st.text_area(
-        "Enter your notes or topic:",
-        placeholder="Paste your notes here..."
+        "Paste your notes or enter a topic:",
+        height=250,
+        placeholder="Example: Paste your class notes here..."
     )
 
-    note_type = st.selectbox(
-        "What do you want?",
-        [
-            "Simple Explanation",
-            "Short Summary",
-            "Important Exam Points",
-            "Question and Answers"
-        ]
-    )
+    col1, col2 = st.columns(2)
 
-    if st.button("Process Notes"):
+    with col1:
+        note_type = st.selectbox(
+            "🎯 What do you want?",
+            [
+                "Simple Explanation",
+                "Short Summary",
+                "Important Exam Points",
+                "Question and Answers",
+                "Revision Notes",
+                "Flashcard-style Notes"
+            ]
+        )
+
+    with col2:
+        difficulty = st.selectbox(
+            "📖 Explanation level",
+            [
+                "Very Simple",
+                "Beginner",
+                "Intermediate",
+                "Advanced"
+            ]
+        )
+
+    if st.button(
+        "✨ Process My Notes",
+        use_container_width=True
+    ):
 
         if notes.strip():
 
             prompt = f"""
-You are a helpful college study assistant.
+You are Smart Student Buddy, an AI study assistant.
 
-Process the following notes.
+Process the student's notes below.
 
-Requested format: {note_type}
+Requested output:
+{note_type}
 
-Notes:
+Student level:
+{difficulty}
+
+Student notes:
 {notes}
 
-Use simple, clear, exam-friendly language.
+Instructions:
+
+1. Keep the information accurate.
+2. Do not unnecessarily add unrelated information.
+3. Use simple and clear language.
+4. Highlight important concepts.
+5. Make the result useful for exam preparation.
+
+If the requested format is:
+
+Simple Explanation:
+Explain the concepts clearly with small examples.
+
+Short Summary:
+Give a concise summary containing only the important information.
+
+Important Exam Points:
+Give important definitions, concepts, formulas and points likely to be useful for revision.
+
+Question and Answers:
+Create useful questions and their answers from the notes.
+
+Revision Notes:
+Create neat, structured revision notes.
+
+Flashcard-style Notes:
+Create Question → Answer style revision cards.
+
+Use headings and bullet points where appropriate.
 """
 
-            with st.spinner("Processing your notes..."):
+            with st.spinner("🧠 Processing your notes..."):
 
-                answer = ask_gemini(prompt)
+                try:
 
-            st.subheader("📖 Processed Notes")
+                    answer = ask_gemini(prompt)
 
-            st.markdown(answer)
+                    st.markdown(
+                        '<div class="section-label">📖 PROCESSED NOTES</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    st.markdown(answer)
+
+                    st.success(
+                        "✅ Your notes are ready!"
+                    )
+
+                except Exception as e:
+
+                    st.error(
+                        "❌ Could not process your notes."
+                    )
+
+                    st.caption(
+                        f"Error details: {e}"
+                    )
 
         else:
 
-            st.warning("Please enter your notes first.")
-
-
+            st.warning(
+                "⚠️ Please enter or paste some notes first."
+            )
 # ==========================================
 # QUIZ GENERATOR
 # ==========================================
@@ -619,110 +869,283 @@ elif option == "Quiz Generator":
     st.header("🧠 Quiz Generator")
 
     st.write(
-        "Generate practice questions to test your knowledge."
+        "Generate an AI-powered practice quiz and test your understanding."
     )
 
-    topic = st.text_input(
-        "Enter quiz topic:"
+    st.markdown(
+        '<div class="section-label">🎯 CREATE YOUR QUIZ</div>',
+        unsafe_allow_html=True
     )
 
-    number_of_questions = st.slider(
-        "Number of questions:",
-        min_value=1,
-        max_value=15,
-        value=5
+    col1, col2 = st.columns(2)
+
+    with col1:
+        quiz_topic = st.text_input(
+            "📚 Topic",
+            placeholder="Example: Python Functions"
+        )
+
+        number_of_questions = st.slider(
+            "🔢 Number of questions",
+            min_value=3,
+            max_value=15,
+            value=5
+        )
+
+    with col2:
+        difficulty = st.selectbox(
+            "🎯 Difficulty",
+            [
+                "Easy",
+                "Medium",
+                "Hard"
+            ]
+        )
+
+        question_type = st.selectbox(
+            "📝 Question type",
+            [
+                "Multiple Choice Questions",
+                "Short Answer Questions",
+                "Mixed Questions"
+            ]
+        )
+
+    extra_requirements = st.text_area(
+        "💡 Additional requirements",
+        placeholder="Example: Focus on important exam concepts."
     )
 
-    difficulty = st.selectbox(
-        "Difficulty level:",
-        [
-            "Easy",
-            "Medium",
-            "Hard"
-        ]
-    )
+    if st.button(
+        "🚀 Generate Quiz",
+        use_container_width=True
+    ):
 
-    if st.button("Generate Quiz"):
-
-        if topic.strip():
+        if quiz_topic.strip():
 
             prompt = f"""
+You are Smart Student Buddy, an AI quiz generator.
+
 Create a practice quiz for a college student.
 
-Topic: {topic}
+Topic: {quiz_topic}
 Number of questions: {number_of_questions}
 Difficulty: {difficulty}
+Question type: {question_type}
+Additional requirements: {extra_requirements}
 
-Include:
-- Clearly numbered questions
-- Multiple-choice options where suitable
-- Correct answers
-- Short explanations
+For multiple-choice questions use this format:
 
-Use simple and accurate language.
+### Question 1
+Question text
+
+A. Option A
+B. Option B
+C. Option C
+D. Option D
+
+**Correct Answer:** X
+
+**Explanation:** Explain why the answer is correct.
+
+For short-answer questions use:
+
+### Question 1
+Question text
+
+**Answer:** Answer
+
+**Explanation:** Short explanation.
+
+Important instructions:
+
+- Make every question relevant to the topic.
+- Avoid duplicate questions.
+- Test understanding, not only memorization.
+- Keep questions clear.
+- Use exam-friendly language.
+- Include an answer and explanation for every question.
 """
 
-            with st.spinner("Generating your quiz..."):
+            with st.spinner("🧠 Creating your quiz..."):
 
-                answer = ask_gemini(prompt)
+                try:
 
-            st.subheader("📝 Your Quiz")
+                    answer = ask_gemini(prompt)
 
-            st.session_state.quizzes_completed += 1
+                    st.session_state.quizzes_completed += 1
 
-            st.success(
-                f"🧠 Quiz #{st.session_state.quizzes_completed} generated!"
-            )
+                    st.markdown(
+                        '<div class="section-label">📝 YOUR QUIZ</div>',
+                        unsafe_allow_html=True
+                    )
 
-            st.markdown(answer)
+                    st.markdown(answer)
+
+                    st.success(
+                        f"🏆 Quiz #{st.session_state.quizzes_completed} generated!"
+                    )
+
+                except Exception as e:
+
+                    st.error(
+                        "❌ Could not generate the quiz."
+                    )
+
+                    st.caption(
+                        f"Error details: {e}"
+                    )
 
         else:
 
-            st.warning("Please enter a quiz topic.")
+            st.warning(
+                "⚠️ Please enter a topic first."
+            )
 
 
 # ==========================================
 # COLLEGE ASSISTANT
 # ==========================================
-
 elif option == "College Assistant":
 
-    st.header("🏫 College Assistant")
-
+    st.header("🎓 College Assistant")
     st.write(
-        "Get help with general college-related questions."
+        "Your AI assistant for college-related questions, planning and student tasks."
     )
 
-    college_question = st.text_area(
-        "Ask your college-related question:",
-        placeholder="Example: How can I prepare for a college presentation?"
+    st.markdown(
+        '<div class="section-label">🎓 COLLEGE ASSISTANT</div>',
+        unsafe_allow_html=True
     )
 
-    if st.button("Ask College Assistant"):
+    task_type = st.selectbox(
+        "📝 What do you need help with?",
+        [
+            "Explain a college concept",
+            "Write an email to faculty",
+            "Create an assignment outline",
+            "Prepare for an exam",
+            "Create a presentation outline",
+            "Create a college timetable",
+            "Improve my study routine",
+            "General college advice"
+        ]
+    )
 
-        if college_question.strip():
+    student_input = st.text_area(
+        "💬 Tell me what you need:",
+        height=180,
+        placeholder=(
+            "Example: I have an exam next week and need a plan for "
+            "Physics and Mathematics."
+        )
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        tone = st.selectbox(
+            "🎯 Response style",
+            [
+                "Simple and friendly",
+                "Professional",
+                "Exam-focused",
+                "Detailed"
+            ]
+        )
+
+    with col2:
+        output_format = st.selectbox(
+            "📋 Output format",
+            [
+                "Bullet points",
+                "Step-by-step",
+                "Paragraphs",
+                "Table"
+            ]
+        )
+
+    if st.button(
+        "🚀 Ask College Assistant",
+        use_container_width=True
+    ):
+        if student_input.strip():
 
             prompt = f"""
-You are a helpful college assistant.
+You are Smart Student Buddy, a helpful AI college assistant.
 
-Answer the following question clearly and practically.
-Do not invent official college rules or policies.
+Student's task:
+{task_type}
 
-College-related question:
-{college_question}
+Student's request:
+{student_input}
+
+Preferred response style:
+{tone}
+
+Preferred output format:
+{output_format}
+
+Instructions:
+
+1. Understand exactly what the student needs.
+2. Give a practical and useful response.
+3. Use simple language unless the student requests a professional response.
+4. Organize the answer clearly.
+5. If creating an email, include:
+   - Subject
+   - Greeting
+   - Main message
+   - Closing
+6. If creating an assignment outline, include:
+   - Title
+   - Introduction
+   - Main sections
+   - Conclusion
+   - References if appropriate
+7. If preparing for an exam, include:
+   - Important topics
+   - Study order
+   - Revision strategy
+   - Practice strategy
+8. If creating a timetable, make it realistic.
+9. Do not invent college-specific rules or deadlines.
+10. If information is missing, clearly mention what the student should check.
+
+Make the response student-friendly and practical.
 """
 
-            with st.spinner("Preparing your answer..."):
+            with st.spinner(
+                "🧠 College Assistant is preparing your response..."
+            ):
+                try:
+                    answer = ask_gemini(prompt)
 
-                answer = ask_gemini(prompt)
+                    st.markdown(
+                        '<div class="section-label">📖 YOUR RESPONSE</div>',
+                        unsafe_allow_html=True
+                    )
 
-            st.subheader("🏫 Assistant Response")
+                    st.markdown(answer)
 
-            st.markdown(answer)
+                    st.success(
+                        "✅ Your college task is ready!"
+                    )
+
+                except Exception as e:
+
+                    st.error(
+                        "❌ Could not generate the response."
+                    )
+
+                    st.caption(
+                        f"Error details: {e}"
+                    )
 
         else:
-
-            st.warning("Please enter a question.")
+            st.warning(
+                "⚠️ Please describe what you need help with first."
+            )
 
             # ==========================================
 # MY GOALS
@@ -730,18 +1153,122 @@ College-related question:
 
 elif option == "My Goals":
 
+    st.header("🎯 My Goals")
+    st.write(
+        "Set your academic goals, track your progress and stay consistent."
+    )
+
     st.markdown(
-        """
-        <div class="hero">
-            <h1>🎯 My Goals</h1>
-            <p>Set your academic goals and track your progress.</p>
-        </div>
-        """,
+        '<div class="section-label">🎯 SET YOUR GOAL</div>',
         unsafe_allow_html=True
     )
 
-    st.write("")
+    col1, col2 = st.columns(2)
 
+    with col1:
+        goal_title = st.text_input(
+            "🏆 Goal",
+            placeholder="Example: Score 150+ in my next exam"
+        )
+
+        category = st.selectbox(
+            "📚 Category",
+            [
+                "Academics",
+                "Programming",
+                "Projects",
+                "Competitive Exams",
+                "Career",
+                "Personal Development"
+            ]
+        )
+
+    with col2:
+        target_date = st.date_input(
+            "📅 Target date"
+        )
+
+        priority = st.selectbox(
+            "🔥 Priority",
+            [
+                "Normal",
+                "High",
+                "Very High"
+            ]
+        )
+
+    progress = st.slider(
+        "📊 Current progress",
+        min_value=0,
+        max_value=100,
+        value=0,
+        step=5
+    )
+
+    goal_details = st.text_area(
+        "📝 Goal details",
+        placeholder=(
+            "Example: I want to improve my Mathematics score "
+            "and complete all important chapters."
+        )
+    )
+
+    if st.button(
+        "🚀 Create My Goal",
+        use_container_width=True
+    ):
+        if goal_title.strip():
+
+            goal = {
+                "title": goal_title,
+                "category": category,
+                "target_date": str(target_date),
+                "priority": priority,
+                "progress": progress,
+                "details": goal_details
+            }
+
+            st.session_state.goals.append(goal)
+
+            st.success(
+                "🎉 Goal created successfully!"
+            )
+
+    st.markdown(
+        '<div class="section-label">📋 MY GOALS</div>',
+        unsafe_allow_html=True
+    )
+
+    if st.session_state.goals:
+
+        for i, goal in enumerate(
+            st.session_state.goals
+        ):
+
+            st.markdown(
+                f"""
+                ### 🏆 {goal["title"]}
+
+                **Category:** {goal["category"]}  
+                **Target date:** {goal["target_date"]}  
+                **Priority:** {goal["priority"]}  
+                **Progress:** {goal["progress"]}%
+
+                {goal["details"]}
+                """
+            )
+
+            st.progress(
+                goal["progress"] / 100
+            )
+
+            st.divider()
+
+    else:
+        st.info(
+            "💡 You haven't created any goals yet. "
+            "Create your first goal above!"
+        )
     # ------------------------------------------
     # CREATE NEW GOAL
     # ------------------------------------------
@@ -842,98 +1369,98 @@ elif option == "My Goals":
 
 elif option == "Focus Room":
 
-    st.header("🧘 Focus Room")
-    st.write("Enter a focused study session and work without distractions.")
+    st.header("🎧 Focus Room")
+    st.write(
+        "Create a distraction-free study session and stay focused."
+    )
 
-    st.markdown('<div class="section-label">FOCUS SESSION</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-label">⏱️ START A FOCUS SESSION</div>',
+        unsafe_allow_html=True
+    )
 
     col1, col2 = st.columns(2)
 
     with col1:
-        focus_task = st.text_input(
-            "🎯 What are you working on?",
-            placeholder="Example: Complete Java inheritance"
-        )
-
-    with col2:
         focus_subject = st.text_input(
-            "📚 Subject",
-            placeholder="Example: Java"
+            "📚 What are you studying?",
+            placeholder="Example: Physics - Wave Optics"
         )
 
-    duration = st.select_slider(
-        "⏱️ Focus duration",
-        options=[15, 25, 30, 45, 60, 90],
-        value=25
-    )
-
-    st.divider()
-
-    st.markdown(
-        f"""
-        <div class="hero">
-            <div class="hero-title">🧘 Deep Focus</div>
-            <div class="hero-subtitle">{duration} minute study session</div>
-            <div class="hero-tagline">ONE TASK • ZERO DISTRACTIONS • FULL FOCUS</div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("⏱️ Session", f"{duration} min")
-
     with col2:
-        st.metric("🎯 Task", focus_task if focus_task else "Not set")
+        focus_minutes = st.number_input(
+            "⏰ Focus duration (minutes)",
+            min_value=5,
+            max_value=180,
+            value=25,
+            step=5
+        )
 
-    with col3:
-        st.metric("📚 Subject", focus_subject if focus_subject else "Not set")
+    focus_goal = st.text_area(
+        "🎯 What do you want to complete?",
+        placeholder=(
+            "Example: Complete 20 questions from Wave Optics."
+        )
+    )
 
-    st.metric("🔥 Sessions Completed", st.session_state.focus_sessions)
-
-    st.divider()
-
-    if st.button("Start Focus Session 🚀"):
-
-        if focus_task.strip():
+    if st.button(
+        "🚀 Start Focus Session",
+        use_container_width=True
+    ):
+        if focus_subject.strip():
 
             st.session_state.focus_sessions += 1
 
             st.success(
-                f"🔥 Focus session #{st.session_state.focus_sessions} started!"
+                f"🔥 Focus Session #{st.session_state.focus_sessions} started!"
             )
 
-            st.progress(0)
+            st.markdown(
+                f"""
+                ### 📚 {focus_subject}
+
+                **Duration:** {focus_minutes} minutes
+
+                **Today's target:**  
+                {focus_goal if focus_goal.strip() else "Stay focused and complete your planned study session."}
+                """
+            )
 
             st.info(
-                """
-                📵 Put your phone away.
-
-                🎯 Work only on your selected task.
-
-                💧 Keep water nearby.
-
-                🧠 If you get distracted, return to the task.
-
-                ✅ When finished, take a short break.
-                """
+                "📵 Put your phone away, close unnecessary tabs, "
+                "and focus only on this task."
             )
 
-            st.subheader("💡 Focus Reminder")
+            st.markdown(
+                "### 🧠 Focus Rules"
+            )
 
-            st.write(
-                "You don't need to finish everything right now. "
-                "Just focus on the task in front of you."
+            st.markdown(
+                """
+                - 🎯 Work only on your selected task
+                - 📵 Avoid unnecessary phone usage
+                - 💧 Keep water nearby
+                - 📝 Note down distractions instead of acting on them
+                - ✅ Take a short break after the session
+                """
             )
 
         else:
+            st.warning(
+                "⚠️ Please enter what you are studying first."
+            )
 
-            st.warning("Please enter a task before starting your session.")
+    st.markdown(
+        '<div class="section-label">📊 FOCUS PROGRESS</div>',
+        unsafe_allow_html=True
+    )
 
+    st.metric(
+        "🔥 Sessions Completed",
+        st.session_state.focus_sessions
+    )
 
-# ==========================================
+    # ==========================================
 # PROGRESS TRACKER
 # ==========================================
 
@@ -944,6 +1471,95 @@ elif option == "Progress Tracker":
     st.write(
         "Track your study activity and see how you are progressing."
     )
+
+    st.markdown(
+        '<div class="section-label">YOUR PROGRESS</div>',
+        unsafe_allow_html=True
+    )
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col1:
+        st.metric(
+            "🔥 Focus Sessions",
+            st.session_state.focus_sessions
+        )
+
+    with col2:
+        st.metric(
+            "📝 Quizzes",
+            st.session_state.quizzes_completed
+        )
+
+    with col3:
+        st.metric(
+            "🎯 Goals",
+            len(st.session_state.goals)
+        )
+
+    with col4:
+        st.metric(
+            "📚 Subjects",
+            len(st.session_state.subjects)
+        )
+
+    st.divider()
+
+    st.markdown(
+        '<div class="section-label">OVERALL PERFORMANCE</div>',
+        unsafe_allow_html=True
+    )
+
+    overall_progress = st.slider(
+        "🚀 Overall Study Progress",
+        min_value=0,
+        max_value=100,
+        value=35,
+        step=5
+    )
+
+    st.progress(
+        overall_progress / 100
+    )
+
+    st.caption(
+        f"You have completed {overall_progress}% of your current study goals."
+    )
+
+    st.divider()
+
+    st.subheader("📚 Study Activity")
+
+    total_activity = (
+        st.session_state.focus_sessions
+        + st.session_state.quizzes_completed
+        + len(st.session_state.goals)
+    )
+
+    if total_activity == 0:
+
+        st.info(
+            "🌱 Start using Smart Student Buddy and your activity "
+            "will appear here."
+        )
+
+    elif total_activity < 5:
+
+        st.success(
+            "🌱 Good start! Keep building your study routine."
+        )
+
+    elif total_activity < 10:
+
+        st.success(
+            "🔥 You're building consistency. Keep going!"
+        )
+
+    else:
+
+        st.success(
+            "🚀 Great study activity! Keep maintaining your routine."
+        )
 
     # ------------------------------------------
     # OVERVIEW
@@ -1116,83 +1732,98 @@ elif option == "Progress Tracker":
 elif option == "Subject Hub":
 
     st.header("📚 Subject Hub")
-    st.write("Organize your subjects and quickly access your study tools.")
-
-    st.markdown('<div class="section-label">YOUR SUBJECTS</div>', unsafe_allow_html=True)
-
-    subject_details = {
-        "Python": ("🐍", "Programming & Problem Solving"),
-        "Java": ("☕", "Object-Oriented Programming"),
-        "Data Structures": ("🧠", "Algorithms & Problem Solving"),
-        "AI / ML": ("🤖", "Artificial Intelligence & Machine Learning")
-    }
-
-    for subject_name in st.session_state.subjects:
-
-        icon, description = subject_details.get(
-            subject_name,
-            ("📚", "Custom study subject")
-        )
-
-        st.markdown(
-            f"""
-            <div class="glass-card">
-                <div class="card-icon">{icon}</div>
-                <div class="card-title">{subject_name}</div>
-                <div class="card-text">{description}</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-        st.write("")
-
-    st.divider()
-
-    st.markdown('<div class="section-label">STUDY ACTIONS</div>', unsafe_allow_html=True)
-    st.subheader("⚡ Quick Study Actions")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.info("🤖 **AI Doubt Solver**\n\nAsk questions about any subject and get an AI explanation.")
-
-    with col2:
-        st.info("📝 **Notes Assistant**\n\nTurn difficult topics into simple exam-friendly notes.")
-
-    with col3:
-        st.info("🧠 **Quiz Generator**\n\nPractice your subject with AI-generated questions.")
-
-    st.divider()
-
-    st.markdown('<div class="section-label">ADD A SUBJECT</div>', unsafe_allow_html=True)
-
-    new_subject = st.text_input(
-        "Enter a new subject:",
-        placeholder="Example: Computer Networks"
+    st.write(
+        "Organize your subjects and keep track of what you are studying."
     )
 
-    if st.button("➕ Add Subject"):
+    st.markdown(
+        '<div class="section-label">➕ ADD A SUBJECT</div>',
+        unsafe_allow_html=True
+    )
 
-        if new_subject.strip():
+    col1, col2 = st.columns(2)
 
-            subject_name = new_subject.strip()
+    with col1:
+        subject_name = st.text_input(
+            "📖 Subject name",
+            placeholder="Example: Mathematics"
+        )
 
-            if subject_name not in st.session_state.subjects:
+    with col2:
+        subject_level = st.selectbox(
+            "🎯 Level",
+            [
+                "Beginner",
+                "Intermediate",
+                "Advanced"
+            ]
+        )
 
-                st.session_state.subjects.append(subject_name)
+    subject_goal = st.text_area(
+        "📝 What do you want to achieve?",
+        placeholder="Example: Complete Calculus before the exam."
+    )
 
-                st.success(
-                    f"📚 {subject_name} has been added to your study workspace."
-                )
+    if st.button(
+        "➕ Add Subject",
+        use_container_width=True
+    ):
+        if subject_name.strip():
 
-            else:
+            st.session_state.subjects.append(
+                {
+                    "name": subject_name.strip(),
+                    "level": subject_level,
+                    "goal": subject_goal.strip()
+                }
+            )
 
-                st.warning("That subject is already in your workspace.")
+            st.success(
+                f"✅ {subject_name} added successfully!"
+            )
 
         else:
+            st.warning(
+                "⚠️ Please enter a subject name."
+            )
 
-            st.warning("Please enter a subject first.")
+    st.markdown(
+        '<div class="section-label">📚 MY SUBJECTS</div>',
+        unsafe_allow_html=True
+    )
+
+    if st.session_state.subjects:
+
+        for index, subject in enumerate(
+            st.session_state.subjects,
+            start=1
+        ):
+
+            if isinstance(subject, dict):
+                name = subject.get("name", "Unknown Subject")
+                level = subject.get("level", "Not specified")
+                goal = subject.get("goal", "No goal added yet.")
+            else:
+                name = str(subject)
+                level = "Not specified"
+                goal = "No goal added yet."
+
+            st.markdown(
+                f"""
+                ### 📖 {index}. {name}
+
+                **Level:** {level}
+
+                **Goal:** {goal}
+                """
+            )
+
+            st.divider()
+
+    else:
+        st.info(
+            "🌱 No subjects added yet. Add your first subject above!"
+        )
 
 
 # ==========================================
