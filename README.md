@@ -1,80 +1,87 @@
-\# 🤖 Smart Student Buddy
+# 🤖 Smart Student Buddy
 
+An AI-powered student assistant built with Python, Streamlit, and Google Gemini AI.
 
+## 🌟 Overview
 
-An AI-powered student assistant built using Python, Streamlit, and Google Gemini AI.
+Smart Student Buddy helps students with academic tasks through AI-powered assistance and interactive tools.
 
+## ✨ Features
 
+- 🤖 AI Doubt Solver
+- 📚 Study Planner
+- 📝 Notes Assistant
+- 🧠 Quiz Generator
+- 🎓 College Assistant
 
-\## 📌 Project Description
+## 🛠️ Tech Stack
 
+- Python
+- Streamlit
+- Google Gemini AI
+- Google GenAI SDK
+- Python-dotenv
 
+## 📸 Application Preview
 
-Smart Student Buddy helps students with their academic and college-related activities using Artificial Intelligence.
+![Smart Student Buddy](app_screenshot.png)
 
+## 🌐 Live Demo
 
+[Try Smart Student Buddy](https://smart-student-buddy.streamlit.app/)
 
-\## ✨ Features
+## 🚀 Run Locally
 
-
-
-\- 🤖 AI Doubt Solver
-
-\- 📚 Study Planner
-
-\- 📝 Notes Assistant
-
-\- 🧠 Quiz Generator
-
-\- 🎓 College Assistant
-
-
-
-\## 🛠️ Technologies Used
-
-
-
-\- Python
-
-\- Streamlit
-
-\- Google Gemini AI
-
-\- Google GenAI SDK
-
-\- Python-dotenv
-
-
-
-\## 🚀 How to Run
-
-
-
-1\. Clone the repository.
-
-2\. Create and activate a virtual environment.
-
-3\. Install the required packages.
-
-4\. Add your Gemini API key to the `.env` file.
-
-5\. Run the application.
-
-
+**1. Clone the repository**
 
 ```bash
+git clone https://github.com/2410080013-oss/smart-student-buddy.git
+cd smart-student-buddy
+```
 
+**2. Create a virtual environment**
+
+```bash
+python -m venv venv
+```
+
+**3. Activate it**
+
+Windows:
+```bash
+venv\Scripts\activate
+```
+
+**4. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**5. Configure your API key**
+
+Create a `.env` file in the project folder:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Never upload your real API key to GitHub.
+
+**6. Run the application**
+
+```bash
 streamlit run app.py
+```
 
-\## 📸 Application Screenshot
+## 👩‍💻 Author
 
+**Sarayu Channa**
 
+- [GitHub](https://github.com/2410080013-oss)
+- [LinkedIn](https://www.linkedin.com/in/sarayu-channa-539260369/)
+- [Portfolio](https://2410080013-oss.github.io/portfolio/)
 
-!\[Smart Student Buddy App](app\_screenshot.png)
+---
 
-\## 🌐 Live Demo
-
-
-
-\[Click here to use Smart Student Buddy](https://smart-student-buddy.streamlit.app/)
-
+⭐ If you find this project interesting, feel free to explore it!
