@@ -13,7 +13,6 @@ Smart Student Buddy helps students with academic tasks through AI-powered assist
 - Uses environment variables to protect API credentials.
 - Includes automated Python tests with GitHub Actions.
 
-
 ## ✨ Features
 
 - 🤖 AI Doubt Solver
@@ -32,7 +31,6 @@ Smart Student Buddy helps students with academic tasks through AI-powered assist
 - 🔖 Study Resources Manager
 - ⚙️ Settings
 - 🏠 Student Dashboard
-
 
 ## 🛠️ Tech Stack
 
@@ -65,9 +63,10 @@ cd smart-student-buddy
 python -m venv venv
 ```
 
-**3. Activate it**
+**3. Activate the virtual environment**
 
 Windows:
+
 ```bash
 venv\Scripts\activate
 ```
@@ -77,13 +76,18 @@ venv\Scripts\activate
 ```bash
 pip install -r requirements.txt
 ```
+
 **5. Configure your API key**
 
 Copy `.env.example` and rename the copy to `.env`.
 
-Add your Gemini API key:
+Add your Gemini API key inside `.env`:
 
 ```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Never upload your real API key to GitHub.
 
 **6. Run the application**
 
