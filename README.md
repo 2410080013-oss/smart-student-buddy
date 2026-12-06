@@ -6,6 +6,13 @@ An AI-powered student assistant built with Python, Streamlit, and Google Gemini 
 
 Smart Student Buddy helps students with academic tasks through AI-powered assistance and interactive tools.
 
+## 🚀 Project Highlights
+
+- Built an AI-powered student assistant using Streamlit and Google Gemini.
+- Includes 16 academic and productivity features.
+- Uses environment variables to protect API credentials.
+- Includes automated Python tests with GitHub Actions.
+
 
 ## ✨ Features
 
