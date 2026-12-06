@@ -78,15 +78,17 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+
 **5. Configure your API key**
 
-Create a `.env` file in the project folder:
+Copy `.env.example` and rename the copy to `.env`.
+
+Add your Gemini API key:
 
 ```env
-GEMINI_API_KEY=your_api_key_here
-```
 
-Never upload your real API key to GitHub.
+GEMINI_API_KEY=your_api_key_here
+
 
 **6. Run the application**
 
