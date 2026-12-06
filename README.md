@@ -77,8 +77,6 @@ venv\Scripts\activate
 ```bash
 pip install -r requirements.txt
 ```
-
-
 **5. Configure your API key**
 
 Copy `.env.example` and rename the copy to `.env`.
@@ -86,9 +84,6 @@ Copy `.env.example` and rename the copy to `.env`.
 Add your Gemini API key:
 
 ```env
-
-GEMINI_API_KEY=your_api_key_here
-
 
 **6. Run the application**
 
