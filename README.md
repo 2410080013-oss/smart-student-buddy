@@ -6,6 +6,7 @@ An AI-powered student assistant built with Python, Streamlit, and Google Gemini 
 
 Smart Student Buddy helps students with academic tasks through AI-powered assistance and interactive tools.
 
+
 ## ✨ Features
 
 - 🤖 AI Doubt Solver
@@ -13,6 +14,18 @@ Smart Student Buddy helps students with academic tasks through AI-powered assist
 - 📝 Notes Assistant
 - 🧠 Quiz Generator
 - 🎓 College Assistant
+- 🎯 Personal Goals Tracker
+- ⏱️ Focus Room
+- 📊 Progress Tracker
+- 📖 Subject Hub
+- 🗂️ Flashcards
+- 🏆 Achievements
+- 📅 Exam Countdown
+- 🧑‍🏫 AI Study Coach
+- 🔖 Study Resources Manager
+- ⚙️ Settings
+- 🏠 Student Dashboard
+
 
 ## 🛠️ Tech Stack
 
